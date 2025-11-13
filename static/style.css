@@ -1,0 +1,11 @@
+:root{--bg:#0f1720;--card:#0d1520;--accent:#f97316;--muted:#94a3b8;--glass: rgba(255,255,255,0.04);}
+*{box-sizing:border-box;font-family:'Tajawal',sans-serif}
+body{margin:0;background:linear-gradient(180deg,#071023 0%, #0b2233 100%);color:#e6eef6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:100%;max-width:700px;border-radius:16px;padding:28px;background:linear-gradient(180deg, rgba(17,24,39,0.6), rgba(10,18,28,0.55));box-shadow:0 10px 40px rgba(2,6,23,0.6);backdrop-filter: blur(10px);}
+.logo{display:flex;justify-content:center;margin-bottom:18px}.logo-img{width:140px;height:auto;background:transparent;padding:0;object-fit:contain}
+label{font-size:13px;color:var(--muted);align-self:flex-end}input[type=text],input[type=password]{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:inherit;width:100%}
+.row{display:flex;gap:12px;justify-content:center;margin-top:6px}.btn{padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700}.btn-primary{background:linear-gradient(90deg,var(--accent),#fb923c);color:#042021}.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.cards{display:flex;gap:18px;justify-content:center;margin-top:26px;flex-wrap:wrap}.card{width:180px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:14px;text-align:center}.icon{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:26px}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:90;visibility:hidden;opacity:0;transition:opacity .18s}.modal.active{visibility:visible;opacity:1}
+.modal-box{width:420px;max-width:92%;border-radius:14px;padding:16px;background:linear-gradient(180deg, rgba(17,24,39,0.95), rgba(10,16,24,0.95));box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+video{width:100%;border-radius:10px;background:#000}.muted{color:var(--muted);font-size:13px;text-align:center;margin-top:6px}#scanStatus{min-height:20px}#timeLeft{font-size:22px;color:#bbf7d0;font-weight:800;margin-top:8px}

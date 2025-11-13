@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hotspot - تسجيل الدخول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap" id="mainPage" role="main">
+    <header class="logo"><img src="/static/01.png" alt="شعار" class="logo-img" id="logoImg"></header>
+
+    <form id="loginForm" class="login-form" method="post" action="/api/auth" novalidate>
+      <label for="username">اسم المستخدم</label>
+      <input id="username" name="username" type="text" placeholder="أدخل اسم المستخدم" autocomplete="off">
+      <label for="password">كلمة المرور</label>
+      <input id="password" name="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="off">
+      <div id="errorMsg" class="error" aria-live="polite"></div>
+
+      <div class="row">
+        <button id="loginBtn" class="btn btn-primary" type="submit">تسجيل الدخول</button>
+        <button id="camBtn" class="btn btn-ghost" type="button">تسجيل بالكاميرا</button>
+      </div>
+
+      <div style="text-align:center;margin-top:10px">
+        <input id="fileInput" name="file" type="file" accept="image/*" style="display:none">
+        <button id="uploadBtn" class="btn btn-ghost" type="button">رفع صورة البطاقة (بديل)</button>
+      </div>
+    </form>
+
+    <section class="cards" aria-label="خيارات سريعة">
+      <div class="card" id="posCard" role="button" tabindex="0"><div class="icon">🏪</div><div class="card-title">نقاط البيع</div><small>عرض البائعين ومواقعهم</small></div>
+      <a class="card" id="contactCard" href="https://wa.me/0000000000" target="_blank" style="text-decoration:none;color:inherit"><div class="icon">💬</div><div class="card-title">التواصل</div><small>راسلنا عبر واتساب</small></a>
+    </section>
+  </main>
+
+  <section class="wrap" id="posPage" style="display:none">
+    <h2>قائمة نقاط البيع</h2>
+    <table><thead><tr><th>اسم البائع</th><th>مكان البيع</th></tr></thead><tbody id="posTable"></tbody></table>
+    <div class="row" style="margin-top:18px"><button id="backBtn" class="btn btn-ghost">عودة</button></div>
+  </section>
+
+  <section class="wrap" id="welcomePage" style="display:none;text-align:center">
+    <h2 id="welcomeTitle">أهلًا وسهلًا بك</h2>
+    <p class="muted">تم تفعيل البطاقة. المتبقي من الوقت:</p>
+    <div id="timeLeft" style="font-size:20px;font-weight:700;margin-top:8px">--:--:--</div>
+  </section>
+
+  <!-- Camera modal -->
+  <div id="cameraModal" class="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+      <h3 id="cameraTitle">مسح البطاقة (التقاط تلقائي)</h3>
+      <p class="muted">وجّه الورقة بحيث يظهر اسم المستخدم في السطر الأول وكلمة المرور في السطر الثاني.</p>
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas" style="display:none"></canvas>
+      <div id="scanStatus" class="muted">في انتظار الكاميرا...</div>
+      <div class="row" style="margin-top:10px">
+        <button id="forceCaptureBtn" class="btn btn-primary" type="button">التقاط يدوي</button>
+        <button id="closeCamBtn" class="btn btn-ghost" type="button">إلغاء</button>
+      </div>
+      <p class="muted" style="margin-top:8px;font-size:12px">يفضل نص كبير وواضح — إن لم يعمل استخدم رفع صورة.</p>
+    </div>
+  </div>
+
+  <script src="/static/script.js" defer></script>
+</body>
+</html>

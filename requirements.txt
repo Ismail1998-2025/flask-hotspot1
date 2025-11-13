@@ -1,0 +1,5 @@
+Flask
+pillow
+pytesseract
+numpy
+opencv-python
